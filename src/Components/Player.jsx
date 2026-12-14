@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-function Player({name,symbol}) {
+function Player({name,symbol,isActive}) {
     const[playerName,setPlayerName] = useState(name);
     const [isEditing,setIsEditing] = useState(false);
 
@@ -17,7 +17,7 @@ function Player({name,symbol}) {
     editablePlayer = <input type="text" onChange={handleChange} required value={playerName}/>
   }
   return (
-       <li>
+       <li className={isActive ? "active":undefined}>
             <span className="player-info">
             {editablePlayer}
             <span className="player-symbol">{symbol}</span>
