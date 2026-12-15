@@ -1,9 +1,8 @@
 import React from 'react'
 
 function Log({turns}) {
-    console.log("turns",turns)
   return (
-    <ol>
+    <ol id="log">
      {turns.map(turn=><li key={`${turn.square.row}${turn.square.col}`}>
             {turn.Player} selected {turn.square.row},{turn.square.col}
             </li>)}
